@@ -16,6 +16,7 @@ Seeds: numpy default_rng(SEED + 1000 * snr_index + phase_index), so every
 
 Usage:  python phase_sweep.py [n_trials]          (default 100, about 3 minutes)
 Output: results/phase_sweep.csv, results/phase_sweep.pdf, results/phase_sweep.png
+        (python phase_sweep.py --plot-only redraws the figure from the CSV)
 """
 
 import csv
@@ -82,11 +83,17 @@ def main(n_trials: int):
         w.writerows(rows)
     print("wrote", csv_path)
 
+    plot(rows, out_dir)
+
+
+def plot(rows, out_dir):
+    """Draw results/phase_sweep.{pdf,png}; fonts are embedded as TrueType (no Type 3)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"font.size": 8, "font.family": "serif"})
+    plt.rcParams.update({"font.size": 8, "font.family": "serif",
+                         "pdf.fonttype": 42, "ps.fonttype": 42})
     fig, ax = plt.subplots(figsize=(3.4, 1.9))
     for snr, style in zip(SNRS, ["-.", "-", "--"]):
         pts = [r for r in rows if r["snr_db"] == snr]
@@ -105,4 +112,13 @@ def main(n_trials: int):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 100)
+    if len(sys.argv) > 1 and sys.argv[1] == "--plot-only":
+        here = os.path.dirname(os.path.abspath(__file__))
+        out = os.path.join(here, "results")
+        with open(os.path.join(out, "phase_sweep.csv")) as fh:
+            rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(fh)]
+        for r in rows:
+            r["snr_db"] = int(r["snr_db"])
+        plot(rows, out)
+    else:
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else 100)
