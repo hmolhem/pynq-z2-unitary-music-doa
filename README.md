@@ -7,7 +7,7 @@ for an 8-element MIMO virtual array on the PYNQ-Z2 (Zynq-7020).
 >
 > | Block | Status |
 > |---|---|
-> | Python golden model | Done, 17 unit tests (bit-exact SCM, Jacobi and MUSIC models) |
+> | Python golden model | Done, 25 unit tests (bit-exact SCM, Jacobi and MUSIC models; array error and coupling model) |
 > | HLS: unitary transform + real SCM | Vitis csim/cosim bit-exact, 1106 cycles (11.1 us), timing met, IP exported |
 > | HLS: Jacobi EVD (CORDIC, 4 sweeps) | Vitis csim/cosim bit-exact, ~9,061 cycles (91 us), IP exported |
 > | **Tier 2 on the board** (SCM + Jacobi on FPGA, MUSIC on ARM) | **PASS: 20/20 frames bit-exact, DOA correct incl. coherent sources, WNS +0.892 ns** ([results](results/board/2026-10-20_tier2_overlay.md)) |
@@ -52,7 +52,7 @@ estimator resolve coherent sources.
 | `vivado/` | Tcl scripts that rebuild the block design from scratch (no generated project files) |
 | `pynq/` | Overlay driver and Jupyter notebooks for the board |
 | `results/` | Measured data and figures |
-| `docs/` | Design decisions, [design flow guide](docs/design_flow.md) (Python -> HLS -> Vivado -> board), [board guide](docs/board_bringup.md) |
+| `docs/` | Design decisions, [design flow guide](docs/design_flow.md) (Python -> HLS -> Vivado -> board), [board guide](docs/board_bringup.md), [calibration and coupling study](docs/calibration_study.md) |
 
 Bitstreams (`.bit` / `.hwh`) are published under GitHub Releases, not committed.
 

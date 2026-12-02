@@ -30,11 +30,14 @@ Bit-true models (must match the HLS output bit for bit):
 | `second_scene.py` | Second scene: sources at 20 and 28 deg (8 deg apart, off broadside), complex / unitary float / bit-exact Tier 3, uncorrelated and coherent, -5..20 dB, 200 trials, two-source CRB, and a 0.01-deg-grid diagnostic for the refinement bias -> `results/second_scene.csv` |
 | `dse_cordic.py` | CORDIC iterations (12-24) vs eigenvalue error and DOA accuracy -> `results/dse_cordic.csv` |
 | `dse_wordlength.py` | Word lengths scaled from configuration B (6-16-bit input) vs DOA accuracy -> `results/dse_wordlength.csv` |
+| `array_errors.py` | Array calibration errors (per-channel gain, phase, position) and mutual coupling `C_t kron C_r`; centro-symmetry check; compensation `x -> M^-1 x` |
+| `calib_montecarlo.py` | First calibration study: one error type at a time through complex MUSIC, unitary float, bit-exact Tier 3 and Tier 3 compensated (true M); 10/20 dB, 200 trials, common random numbers -> `results/calib_montecarlo.csv` (see [docs/calibration_study.md](../docs/calibration_study.md)) |
+| `calib_plot.py` | Figures of the 20 dB rows -> `results/calib_channel_errors.{pdf,png}`, `results/calib_coupling.{pdf,png}` |
 
 ## Run
 
 ```bash
-python -m pytest -q          # 17 tests
+python -m pytest -q          # 25 tests
 python sweep_rmse.py 200     # Monte Carlo sweep -> results/
 ```
 
